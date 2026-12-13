@@ -1,0 +1,24 @@
+# Written by `patchloop schedule`. Runs PatchLoop every Monday at 06:00 UTC
+# on GitHub's servers; it opens one PR with the fixes, or updates the open one.
+name: "PatchLoop"
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:  # a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write  # proves to the results URL which repo and run the results are from
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: AyushSingh012/PatchLoop@v0
+        with:
+          results-url: "https://patchloop-ui.vercel.app/api/results"
